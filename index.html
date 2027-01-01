@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Quiz Hub Mega</title>
+<style>
+  *{box-sizing:border-box;font-family:sans-serif}body{background:#eef2ff;margin:0;padding:12px;display:flex;justify-content:center;align-items:center;min-height:100vh}.box{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.1);text-align:center}h2{margin:0 0 4px;color:#1e293b}.sub{color:#64748b;font-size:13px;margin:0 0 12px}.inp{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:12px;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cbtn{color:#fff;border:none;padding:14px 6px;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer}.cbtn:last-child{grid-column:span 2}.hide{display:none}.bar{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:8px 10px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:12px}.tmr{color:#dc2626}.life{background:#f59e0b;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer}.life:disabled{background:#cbd5e1;color:#64748b}.qtxt{font-size:16px;font-weight:bold;text-align:left;margin-bottom:12px;color:#0f172a}.opt{display:block;width:100%;text-align:left;padding:11px;margin-bottom:8px;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px;cursor:pointer}.ok{background:#dcfce7!important;border-color:#16a34a!important;font-weight:bold}.no{background:#fee2e2!important;border-color:#dc2626!important}.exp{background:#fef9c3;border-left:4px solid #eab308;padding:9px;text-align:left;font-size:13px;border-radius:6px;margin-top:8px}.btn{width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer}.cert{border:3px double #2563eb;background:#f8fafc;padding:15px;border-radius:12px;margin:10px 0}.cert h3{margin:4px 0;color:#1d4ed8}.soc{margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="home">
+    <h2>🏆 GK Quiz Hub (9 विषय)</h2>
+    <p class="sub">नाम लिखें और विषय चुनें (15s टाइमर + 50-50)</p>
+    <input type="text" id="pname" class="inp" placeholder="यहाँ अपना नाम लिखें...">
+    <div class="grid">
+      <button class="cbtn" style="background:#2563eb" onclick="go('raj')">🏰 राजस्थान GK</button>
+      <button class="cbtn" style="background:#d97706" onclick="go('his')">📜 भारत का इतिहास</button>
+      <button class="cbtn" style="background:#059669" onclick="go('geo')">🗺️ भारत का भूगोल</button>
+      <button class="cbtn" style="background:#7c3aed" onclick="go('pol')">⚖️ भारतीय संविधान</button>
+      <button class="cbtn" style="background:#0284c7" onclick="go('sci')">🔬 सामान्य विज्ञान</button>
+      <button class="cbtn" style="background:#db2777" onclick="go('com')">💻 कंप्यूटर ज्ञान</button>
+      <button class="cbtn" style="background:#ea580c" onclick="go('hin')">📝 सामान्य हिंदी</button>
+      <button class="cbtn" style="background:#4f46e5" onclick="go('mat')">➗ गणित (Maths)</button>
+      <button class="cbtn" style="background:#0d9488" onclick="go('cur')">🌍 करंट अफेयर्स</button>
+    </div>
+    <div class="soc">📲 रोज़ाना नए क्विज़ के लिए जुड़ें: <b>@GKQuizHub</b></div>
+  </div>
+  <div id="quiz" class="hide">
+    <div class="bar"><span id="cnt">1/3</span><button class="life" id="l50" onclick="use50()">⚡ 50-50</button><span style="color:#16a34a">सही: <span id="lscr">0</span></span><span class="tmr">⏱️ <span id="sec">15</span>s</span></div>
+    <div class="qtxt" id="q"></div>
+    <div id="opts"></div>
+    <div class="exp hide" id="exp"></div>
+    <button class="btn hide" id="nxt" onclick="next()">अगला सवाल ➔</button>
+  </div>
+  <div id="res" class="hide">
+    <div class="cert">
+      <div style="font-size:12px;color:#64748b">🏅 क्विज़ प्रमाण पत्र (Score Card)</div>
+      <h3 id="cname">खिलाड़ी</h3>
+      <p id="ctopic" style="margin:4px 0;font-weight:bold"></p>
+      <div id="scr" style="font-size:20px;font-weight:bold;color:#16a34a;margin-top:6px"></div>
+    </div>
+    <button class="btn" style="background:#25D366" onclick="wa()">📲 WhatsApp पर स्कोर शेयर करें</button>
+    <button class="btn" onclick="go(c)">🔄 यही क्विज़ दोबारा खेलें</button>
+    <button class="btn" style="background:#475569" onclick="home()">🏠 दूसरे विषय चुनें</button>
+  </div>
+</div>
+<script>
+const data={
+  raj:{t:"राजस्थान GK",q:[
+    {q:"राजस्थान का राज्य पक्षी कौन-सा है?",o:["मोर","गोडावण","कबूतर","सारस"],a:1,e:"गोडावण को 1981 में राज्य पक्षी घोषित किया गया।"},
+    {q:"हवा महल का निर्माण किसने करवाया?",o:["सवाई जयसिंह","सवाई प्रताप सिंह","महाराणा प्रताप","मानसिंह"],a:1,e:"1799 में सवाई प्रताप सिंह ने जयपुर में हवा महल बनवाया।"},
+    {q:"राजस्थान की सबसे ऊँची चोटी कौन-सी है?",o:["गुरु शिखर","सेर","जरगा","अचलगढ़"],a:0,e:"गुरु शिखर माउंट आबू में है, ऊँचाई 1722 मीटर है।"}
+  ]},
+  his:{t:"भारत का इतिहास",q:[
+    {q:"हड़प्पा सभ्यता की खोज कब हुई?",o:["1921","1922","1930","1911"],a:0,e:"1921 में दयाराम साहनी ने हड़प्पा की खोज की थी।"},
+    {q:"पानीपत का प्रथम युद्ध कब हुआ?",o:["1556","1761","1526","1576"],a:2,e:"1526 में बाबर और इब्राहिम लोदी के बीच पहला युद्ध हुआ।"},
+    {q:"'स्वराज मेरा जन्मसिद्ध अधिकार है' किसने कहा?",o:["गांधीजी","सुभाष चंद्र बोस","बाल गंगाधर तिलक","भगत सिंह"],a:2,e:"बाल गंगाधर तिलक ने यह प्रसिद्ध नारा दिया था।"}
+  ]},
+  geo:{t:"भारत का भूगोल",q:[
+    {q:"भारत की सबसे लंबी नदी कौन-सी है?",o:["यमुना","गंगा","गोदावरी","ब्रह्मपुत्र"],a:1,e:"गंगा नदी की लंबाई लगभग 2525 किमी है।"},
+    {q:"काजीरंगा राष्ट्रीय उद्यान किस राज्य में है?",o:["असम","बिहार","गुजरात","केरल"],a:0,e:"असम का काजीरंगा एक सींग वाले गैंडे के लिए प्रसिद्ध है।"},
+    {q:"कर्क रेखा भारत के कितने राज्यों से गुजरती है?",o:["6","7","8","9"],a:2,e:"कर्क रेखा भारत के 8 राज्यों से होकर गुजरती है।"}
+  ]},
+  pol:{t:"भारतीय संविधान",q:[
+    {q:"प्रारूप समिति के अध्यक्ष कौन थे?",o:["राजेंद्र प्रसाद","डॉ. भीमराव अंबेडकर","नेहरू","पटेल"],a:1,e:"डॉ. बी.आर. अंबेडकर प्रारूप समिति के अध्यक्ष थे।"},
+    {q:"मौलिक अधिकार संविधान के किस भाग में हैं?",o:["भाग 2","भाग 3","भाग 4","भाग 5"],a:1,e:"भाग 3 (अनुच्छेद 12 से 35) में मौलिक अधिकार हैं।"},
+    {q:"राज्यसभा का पदेन सभापति कौन होता है?",o:["राष्ट्रपति","उपराष्ट्रपति","प्रधानमंत्री","स्पीकर"],a:1,e:"भारत के उपराष्ट्रपति राज्यसभा के सभापति होते हैं।"}
+  ]},
+  sci:{t:"सामान्य विज्ञान",q:[
+    {q:"मानव शरीर की सबसे बड़ी ग्रंथि है?",o:["थायरॉयड","यकृत (Liver)","पीयूष","अग्न्याशय"],a:1,e:"यकृत (Liver) शरीर की सबसे बड़ी ग्रंथि है।"},
+    {q:"विटामिन C की कमी से कौन-सा रोग होता है?",o:["रतौंधी","बेरी-बेरी","स्कर्वी","रिकेट्स"],a:2,e:"विटामिन C की कमी से स्कर्वी रोग होता है।"},
+    {q:"विद्युत धारा का SI मात्रक क्या है?",o:["वोल्ट","ओम","एम्पियर","वाट"],a:2,e:"विद्युत धारा को एम्पियर में मापा जाता है।"}
+  ]},
+  com:{t:"कंप्यूटर ज्ञान",q:[
+    {q:"कंप्यूटर का मस्तिष्क किसे कहा जाता है?",o:["RAM","CPU","Monitor","Mouse"],a:1,e:"CPU कंप्यूटर का दिमाग कहलाता है।"},
+    {q:"CTRL + C शॉर्टकट की का उपयोग होता है:",o:["पेस्ट","कॉपी","कट","सेव"],a:1,e:"CTRL + C से कॉपी किया जाता है।"},
+    {q:"1 बाइट (Byte) में कितने बिट्स होते हैं?",o:["4","8","16","32"],a:1,e:"1 बाइट बराबर 8 बिट्स होते हैं।"}
+  ]},
+  hin:{t:"सामान्य हिंदी",q:[
+    {q:"'कमल' का पर्यायवाची शब्द कौन-सा है?",o:["जलज","जलद","वारिद","नीरद"],a:0,e:"जलज कमल का पर्यायवाची है।"},
+    {q:"'आँख का तारा' मुहावरे का अर्थ है:",o:["बहुत प्यारा","अंधा होना","गुस्सा होना","धोखा देना"],a:0,e:"इसका अर्थ अत्यंत प्रिय होना है।"},
+    {q:"'विद्यालय' में कौन-सी संधि है?",o:["गुण","दीर्घ स्वर संधि","यण","वृद्धि"],a:1,e:"विद्या + आलय = विद्यालय (दीर्घ स्वर संधि)।"}
+  ]},
+  mat:{t:"गणित (Maths)",q:[
+    {q:"प्रथम 5 प्राकृत संख्याओं का औसत क्या होगा?",o:["2","3","4","5"],a:1,e:"(1+2+3+4+5)/5 = 3."},
+    {q:"200 का 25% कितना होता है?",o:["25","40","50","75"],a:2,e:"200 × 25 / 100 = 50."},
+    {q:"सबसे छोटी अभाज्य संख्या कौन-सी है?",o:["0","1","2","3"],a:2,e:"2 सबसे छोटी अभाज्य संख्या है।"}
+  ]},
+  cur:{t:"करंट अफेयर्स",q:[
+    {q:"चंद्रयान-3 के लैंडर का नाम क्या था?",o:["प्रज्ञान","विक्रम","आदित्य","गगन"],a:1,e:"लैंडर का नाम 'विक्रम' रखा गया था।"},
+    {q:"राष्ट्रीय अंतरिक्ष दिवस कब मनाया जाता है?",o:["15 अगस्त","23 अगस्त","5 सितंबर","28 फरवरी"],a:1,e:"23 अगस्त को राष्ट्रीय अंतरिक्ष दिवस मनाया जाता है।"},
+    {q:"भारत के मुख्य चुनाव आयुक्त कौन हैं?",o:["राजीव कुमार","ज्ञानेश कुमार","सुशील चंद्रा","ओम बिरला"],a:1,e:"ज्ञानेश कुमार भारत के मुख्य चुनाव आयुक्त हैं।"}
+  ]}
+};
+let c="",i=0,s=0,t,sec=15,player="प्रतिभागी",used50=false;
+function beep(f,d){try{let x=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator(),g=x.createGain();o.frequency.value=f;o.connect(g);g.connect(x.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,x.currentTime+d);o.stop(x.currentTime+d)}catch(e){}}
+function go(k){let inp=document.getElementById("pname").value.trim();if(inp)player=inp;c=k;i=0;s=0;used50=false;document.getElementById("l50").disabled=false;document.getElementById("lscr").innerText=0;document.getElementById("home").classList.add("hide");document.getElementById("res").classList.add("hide");document.getElementById("quiz").classList.remove("hide");load()}
