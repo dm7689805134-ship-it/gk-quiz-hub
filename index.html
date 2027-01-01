@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Quiz Hub</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{background:#eef2ff;margin:0;padding:10px;display:flex;justify-content:center;align-items:center;min-height:100vh}.box{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center}.inp{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:9px;font-size:15px;margin-bottom:10px;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cbtn{color:#fff;border:none;padding:13px 5px;border-radius:9px;font-size:14px;font-weight:bold}.cbtn:last-child{grid-column:span 2}.hide{display:none}.bar{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:8px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:10px}.bk{background:#e2e8f0;border:none;padding:5px 9px;border-radius:6px;font-weight:bold}.life{background:#f59e0b;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-weight:bold}.life:disabled{background:#cbd5e1}.qtxt{font-size:16px;font-weight:bold;text-align:left;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;padding:10px;margin-bottom:7px;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px}.ok{background:#dcfce7!important;border-color:#16a34a!important;font-weight:bold}.no{background:#fee2e2!important;border-color:#dc2626!important}.btn{width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:bold;margin-top:9px}.cert{border:3px double #2563eb;background:#f8fafc;padding:14px;border-radius:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="home">
+    <h2 style="margin:0 0 8px">🏆 GK Quiz Hub</h2>
+    <input type="text" id="pname" class="inp" placeholder="अपना नाम लिखें...">
+    <div class="grid">
+      <button class="cbtn" style="background:#2563eb" onclick="go('raj')">🏰 राजस्थान GK (15)</button>
+      <button class="cbtn" style="background:#d97706" onclick="go('his')">📜 इतिहास</button>
+      <button class="cbtn" style="background:#059669" onclick="go('geo')">🗺️ भूगोल</button>
+      <button class="cbtn" style="background:#7c3aed" onclick="go('pol')">⚖️ संविधान</button>
+      <button class="cbtn" style="background:#0284c7" onclick="go('sci')">🔬 विज्ञान</button>
+      <button class="cbtn" style="background:#db2777" onclick="go('com')">💻 कंप्यूटर</button>
+      <button class="cbtn" style="background:#ea580c" onclick="go('hin')">📝 हिंदी</button>
+      <button class="cbtn" style="background:#4f46e5" onclick="go('mat')">➗ गणित</button>
+      <button class="cbtn" style="background:#0d9488" onclick="go('cur')">🌍 करंट अफेयर्स</button>
+    </div>
+  </div>
+  <div id="quiz" class="hide">
+    <div class="bar"><button class="bk" onclick="home()">⬅️</button><span id="cnt">1/15</span><button class="life" id="l50" onclick="use50()">⚡ 50-50</button><span style="color:#16a34a">सही:<span id="lscr">0</span></span><span style="color:#dc2626">⏱️<span id="sec">15</span>s</span></div>
+    <div class="qtxt" id="q"></div><div id="opts"></div>
+    <button class="btn hide" id="nxt" onclick="next()">अगला ➔</button>
+  </div>
+  <div id="res" class="hide">
+    <div class="cert"><h3 id="cname" style="margin:4px 0;color:#1d4ed8">खिलाड़ी</h3><p id="ctopic" style="margin:3px 0;font-weight:bold"></p><div id="scr" style="font-size:19px;font-weight:bold;color:#16a34a"></div></div>
+    <button class="btn" style="background:#25D366" onclick="wa()">📲 WhatsApp शेयर</button>
+    <button class="btn" onclick="go(c)">🔄 दोबारा खेलें</button>
+    <button class="btn" style="background:#475569" onclick="home()">🏠 सभी विषय</button>
+  </div>
+</div>
+<script>
+const data={
+  raj:{t:"राजस्थान GK",q:[{q:"राज्य पक्षी कौन-सा है?",o:["मोर","गोडावण","कबूतर","सारस"],a:1},{q:"हवा महल किसने बनवाया?",o:["जयसिंह","प्रताप सिंह","प्रताप","मानसिंह"],a:1},{q:"सबसे ऊँची चोटी है?",o:["गुरु शिखर","सेर","जरगा","अचलगढ़"],a:0},{q:"सबसे बड़ा जिला कौन-सा है?",o:["बीकानेर","बाड़मेर","जैसलमेर","जोधपुर"],a:2},{q:"पिछोला झील किस शहर में है?",o:["जयपुर","उदयपुर","अजमेर","कोटा"],a:1},{q:"हल्दीघाटी युद्ध कब हुआ?",o:["1526","1576","1582","1568"],a:1},{q:"राज्य वृक्ष कौन-सा है?",o:["नीम","पीपल","खेजड़ी","रोहिड़ा"],a:2},{q:"कालीबंगा किस नदी किनारे थी?",o:["लूनी","चंबल","घग्गर","बनास"],a:2},{q:"'मरुगंगा' किस नहर को कहते हैं?",o:["गंग नहर","इंदिरा गांधी नहर","चंबल नहर","नर्मदा नहर"],a:1},{q:"बणी-ठणी शैली कहाँ की है?",o:["बूंदी","किशनगढ़","मेवाड़","कोटा"],a:1},{q:"रणथंभौर उद्यान किस जिले में है?",o:["अलवर","सवाई माधोपुर","भरतपुर","कोटा"],a:1},{q:"तारागढ़ दुर्ग किस शहर में है?",o:["अजमेर","जोधपुर","बीकानेर","उदयपुर"],a:0},{q:"राज्य खेल कौन-सा है?",o:["कबड्डी","बास्केटबॉल","हॉकी","कुश्ती"],a:1},{q:"राजस्थान दिवस कब है?",o:["1 नवंबर","30 मार्च","26 जनवरी","15 अगस्त"],a:1},{q:"कुंभलगढ़ दीवार की लंबाई?",o:["20 किमी","36 किमी","42 किमी","15 किमी"],a:1}]},
+  his:{t:"इतिहास",q:[{q:"हड़प्पा की खोज कब हुई?",o:["1921","1922","1930","1911"],a:0},{q:"पानीपत का प्रथम युद्ध?",o:["1556","1761","1526","1576"],a:2}]},
+  geo:{t:"भूगोल",q:[{q:"सबसे लंबी नदी कौन-सी है?",o:["यमुना","गंगा","गोदावरी","ब्रह्मपुत्र"],a:1},{q:"काजीरंगा उद्यान कहाँ है?",o:["असम","बिहार","गुजरात","केरल"],a:0}]},
+  pol:{t:"संविधान",q:[{q:"प्रारूप समिति के अध्यक्ष?",o:["राजेंद्र प्रसाद","अंबेडकर","नेहरू","पटेल"],a:1},{q:"मौलिक अधिकार किस भाग में हैं?",o:["भाग 2","भाग 3","भाग 4","भाग 5"],a:1}]},
+  sci:{t:"विज्ञान",q:[{q:"सबसे बड़ी ग्रंथि कौन-सी है?",o:["थायरॉयड","यकृत (Liver)","पीयूष","अग्न्याशय"],a:1},{q:"विटामिन C की कमी से रोग?",o:["रतौंधी","बेरी-बेरी","स्कर्वी","रिकेट्स"],a:2}]},
+  com:{t:"कंप्यूटर",q:[{q:"कंप्यूटर का मस्तिष्क है?",o:["RAM","CPU","Monitor","Mouse"],a:1},{q:"1 बाइट में कितने बिट्स?",o:["4","8","16","32"],a:1}]},
+  hin:{t:"हिंदी",q:[{q:"'कमल' का पर्यायवाची है?",o:["जलज","जलद","वारिद","नीरद"],a:0},{q:"'विद्यालय' में संधि है?",o:["गुण","दीर्घ","यण","वृद्धि"],a:1}]},
+  mat:{t:"गणित",q:[{q:"200 का 25% कितना होगा?",o:["25","40","50","75"],a:2},{q:"सबसे छोटी अभाज्य संख्या?",o:["0","1","2","3"],a:2}]},
+  cur:{t:"करंट अफेयर्स",q:[{q:"चंद्रयान-3 के लैंडर का नाम?",o:["प्रज्ञान","विक्रम","आदित्य","गगन"],a:1},{q:"राष्ट्रीय अंतरिक्ष दिवस?",o:["15 अगस्त","23 अगस्त","5 सितंबर","28 फरवरी"],a:1}]}
+};
+let c="",i=0,s=0,t,sec=15,player="प्रतिभागी",u50=false;
+function go(k){history.pushState(1,"");let p=document.getElementById("pname").value.trim();if(p)player=p;c=k;i=0;s=0;u50=false;document.getElementById("l50").disabled=false;document.getElementById("lscr").innerText=0;document.getElementById("home").classList.add("hide");document.getElementById("res").classList.add("hide");document.getElementById("quiz").classList.remove("hide");load()}
+function load(){clearInterval(t);sec=15;document.getElementById("sec").innerText=sec;document.getElementById("nxt").classList.add("hide");let l=data[c].q,it=l[i];document.getElementById("cnt").innerText=(i+1)+"/"+l.length;document.getElementById("q").innerText=it.q;let b=document.getElementById("opts");b.innerHTML="";it.o.forEach((txt,idx)=>{let btn=document.createElement("button");btn.className="opt";btn.innerText=txt;btn.onclick=()=>chk(idx,btn);b.appendChild(btn)});t=setInterval(()=>{sec--;document.getElementById("sec").innerText=sec;if(sec<=0){clearInterval(t);rev()}},1e3)}
+function use50(){if(u50)return;u50=true;document.getElementById("l50").disabled=true;let a=data[c].q[i].a,all=document.querySelectorAll(".opt"),r=0;all.forEach((b,idx)=>{if(idx!==a&&r<2){b.style.visibility="hidden";r++}})}
+function chk(idx,btn){clearInterval(t);let a=data[c].q[i].a,all=document.querySelectorAll(".opt");all.forEach(b=>b.disabled=true);if(idx===a){btn.classList.add("ok");s++;document.getElementById("lscr").innerText=s}else{btn.classList.add("no");all[a].classList.add("ok")}document.getElementById("nxt").classList.remove("hide")}
+function rev(){let a=data[c].q[i].a,all=document.querySelectorAll(".opt");all.forEach(b=>b.disabled=true);all[a].classList.add("ok");document.getElementById("nxt").classList.remove("hide")}
+function next(){i++;if(i<data[c].q.length)load();else{document.getElementById("quiz").classList.add("hide");document.getElementById("res").classList.remove("hide");document.getElementById("cname").innerText=player;document.getElementById("ctopic").innerText="विषय: "+data[c].t;document.getElementById("scr").innerText="स्कोर: "+s+" / "+data[c].q.length}}
+function wa(){let txt="🏆 GK Quiz Hub\nनाम: "+player+"\nविषय: "+data[c].t+"\nस्कोर: "+s+"/"+data[c].q.length+"\n"+location.href;if(navigator.share)navigator.share({title:"GK Quiz Hub",text:txt}).catch(()=>{})}
+function home(){clearInterval(t);document.getElementById("quiz").classList.add("hide");document.getElementById("res").classList.add("hide");document.getElementById("home").classList.remove("hide")}
+window.onpopstate=home;
+</script>
+</body>
+</html>
