@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Quiz Hub - Rajasthan GK</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    padding: 15px;
+    color: #222;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #4338ca;
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #666;
+}
+
+.progress {
+    background: #e5e7eb;
+    height: 9px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #4f46e5;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #555;
+}
+
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 9px;
+    background: white;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+.option:disabled {
+    cursor: default;
+    color: #222;
+    opacity: 1;
+}
+
+.correct {
+    background: #bbf7d0 !important;
+    border-color: #16a34a !important;
+}
+
+.wrong {
+    background: #fecaca !important;
+    border-color: #dc2626 !important;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.next-btn, .restart-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #4f46e5;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next-btn:hover, .restart-btn:hover {
+    background: #3730a3;
+}
+
+.result {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.result h2 {
+    color: #4338ca;
+    margin-bottom: 15px;
+}
+
+.score {
+    font-size: 35px;
+    font-weight: bold;
+    color: #16a34a;
+    margin: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 18px;
+        margin: 10px auto;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .question {
+        font-size: 17px;
+    }
+
+    .option {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>📚 GK Quiz Hub</h1>
+    <p>राजस्थान सामान्य ज्ञान क्विज</p>
+</header>
+
+<div id="quiz">
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="info">
+        <span id="questionNumber"></span>
+        <span id="score">स्कोर: 0</span>
+    </div>
+
+    <div class="question" id="question"></div>
+
+    <div id="options"></div>
+
+    <div id="message"></div>
+
+    <button class="next-btn hidden"
+        id="nextBtn" onclick="nextQuestion()">
+        अगला सवाल →
+    </button>
+
+</div>
+
+<div id="result" class="result hidden">
+    <h2>🎉 क्विज पूरा हुआ!</h2>
+    <p>आपका कुल स्कोर</p>
+
+    <div class="score" id="finalScore"></div>
+
+    <p id="resultMessage"></p>
+
+    <button class="restart-btn" onclick="restartQuiz()">
+        दोबारा खेलें 🔄
+    </button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q: "राजस्थान की राजधानी कौन-सी है?",
+options: ["जोधपुर", "जयपुर", "उदयपुर", "बीकानेर"],
+answer: 1
+},
+
+{
+q: "राजस्थान का सबसे बड़ा जिला (क्षेत्रफल के आधार पर) कौन-सा है?",
+options: ["जैसलमेर", "बाड़मेर", "बीकानेर", "जोधपुर"],
+answer: 0
+},
+
+{
+q: "राजस्थान का राज्य वृक्ष कौन-सा है?",
+options: ["नीम", "पीपल", "खेजड़ी", "बरगद"],
+answer: 2
+},
+
+{
+q: "राजस्थान का राज्य पक्षी कौन-सा है?",
+options: ["मोर", "गोडावण", "तोता", "कबूतर"],
+answer: 1
+},
+
+{
+q: "हवा महल कहाँ स्थित है?",
+options: ["अजमेर", "जयपुर", "कोटा", "उदयपुर"],
+answer: 1
+},
+
+{
+q: "राजस्थान की सबसे बड़ी खारे पानी की झील कौन-सी है?",
+options: ["पिछोला", "फतेहसागर", "सांभर", "जयसमंद"],
+answer: 2
+},
+
+{
+q: "कुम्भलगढ़ दुर्ग का निर्माण किसने करवाया था?",
+options: ["महाराणा प्रताप", "राणा कुम्भा", "राणा सांगा", "महाराणा उदयसिंह"],
+answer: 1
+},
+
+{
+q: "राजस्थान का राज्य पुष्प कौन-सा है?",
+options: ["कमल", "गुलाब", "रोहिड़ा", "चमेली"],
+answer: 2
+},
+
+{
+q: "चंबल नदी राजस्थान के किस क्षेत्र से होकर बहती है?",
+options: ["पूर्वी राजस्थान", "पश्चिमी राजस्थान", "उत्तरी राजस्थान", "मरुस्थलीय क्षेत्र"],
+answer: 0
+},
+
+{
+q: "राजस्थान दिवस कब मनाया जाता है?",
+options: ["15 अगस्त", "26 जनवरी", "30 मार्च", "1 नवंबर"],
+answer: 2
+}
+
+];
+
+let currentQuestion = 0;
+let totalScore = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").innerText =
+        `सवाल ${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("score").innerText =
+        `स्कोर: ${totalScore}`;
+
+    document.getElementById("progressBar").style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+    document.getElementById("question").innerText =
+        q.q;
+
+    document.getElementById("message").innerText = "";
+
+    document.getElementById("nextBtn").classList.add("hidden");
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.innerText =
+            `${String.fromCharCode(65 + index)}. ${option}`;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsDiv.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[currentQuestion].answer;
+
+    const allOptions =
+        document.querySelectorAll(".option");
+
+    allOptions.forEach((btn, index) => {
+
+        btn.disabled = true;
+
+        if (index === correct) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (selected === correct) {
+
+        totalScore++;
+
+        document.getElementById("message").innerText =
+            "✅ बिल्कुल सही जवाब!";
+
+        document.getElementById("message").style.color =
+            "#16a34a";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("message").innerText =
+            "❌ गलत जवाब! सही जवाब हरे रंग में है।";
+
+        document.getElementById("message").style.color =
+            "#dc2626";
+
+    }
+
+    document.getElementById("score").innerText =
+        `स्कोर: ${totalScore}`;
+
+    document.getElementById("nextBtn").classList.remove("hidden");
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("finalScore").innerText =
+        `${totalScore} / ${questions.length}`;
+
+    let message = "";
+
+    if (totalScore >= 8) {
+        message = "बहुत शानदार! आपकी राजस्थान GK अच्छी है।";
+    } else if (totalScore >= 5) {
+        message = "अच्छा प्रयास! थोड़ी और प्रैक्टिस करें।";
+    } else {
+        message = "कोई बात नहीं! दोबारा अभ्यास करें।";
+    }
+
+    document.getElementById("resultMessage").innerText =
+        message;
+
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    totalScore = 0;
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("result").classList.add("hidden");
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
