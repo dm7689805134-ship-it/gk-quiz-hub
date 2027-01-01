@@ -1,448 +1,163 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GK Quiz Hub - Rajasthan GK</title>
-
+<title>GK Quiz Hub - प्रैक्टिस टेस्ट</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #eef2ff;
-    padding: 15px;
-    color: #222;
-}
-
-.container {
-    max-width: 600px;
-    margin: 30px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px #0001;
-}
-
-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-header h1 {
-    color: #4338ca;
-    font-size: 28px;
-}
-
-header p {
-    margin-top: 8px;
-    color: #666;
-}
-
-.progress {
-    background: #e5e7eb;
-    height: 9px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    background: #4f46e5;
-    height: 100%;
-    width: 0%;
-    transition: 0.3s;
-}
-
-.info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    font-weight: bold;
-    color: #555;
-}
-
-.question {
-    font-size: 19px;
-    font-weight: bold;
-    margin-bottom: 20px;
-    line-height: 1.5;
-}
-
-.option {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border: 2px solid #ddd;
-    border-radius: 9px;
-    background: white;
-    text-align: left;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.option:hover:not(:disabled) {
-    background: #eef2ff;
-    border-color: #6366f1;
-}
-
-.option:disabled {
-    cursor: default;
-    color: #222;
-    opacity: 1;
-}
-
-.correct {
-    background: #bbf7d0 !important;
-    border-color: #16a34a !important;
-}
-
-.wrong {
-    background: #fecaca !important;
-    border-color: #dc2626 !important;
-}
-
-#message {
-    margin-top: 15px;
-    font-weight: bold;
-    text-align: center;
-}
-
-.next-btn, .restart-btn {
-    width: 100%;
-    padding: 14px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 9px;
-    background: #4f46e5;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.next-btn:hover, .restart-btn:hover {
-    background: #3730a3;
-}
-
-.result {
-    text-align: center;
-    padding: 20px 0;
-}
-
-.result h2 {
-    color: #4338ca;
-    margin-bottom: 15px;
-}
-
-.score {
-    font-size: 35px;
-    font-weight: bold;
-    color: #16a34a;
-    margin: 20px;
-}
-
-.hidden {
-    display: none;
-}
-
-@media(max-width: 480px) {
-    .container {
-        padding: 18px;
-        margin: 10px auto;
-    }
-
-    header h1 {
-        font-size: 24px;
-    }
-
-    .question {
-        font-size: 17px;
-    }
-
-    .option {
-        font-size: 15px;
-    }
-}
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: #f0f4f8; margin: 0; padding: 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .container { background: #ffffff; width: 100%; max-width: 500px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); padding: 22px; text-align: center; }
+  h1 { color: #1e293b; font-size: 24px; margin-bottom: 5px; }
+  p.subtitle { color: #64748b; font-size: 14px; margin-top: 0; margin-bottom: 20px; }
+  .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+  .cat-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none; padding: 18px 10px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .cat-btn:nth-child(2) { background: linear-gradient(135deg, #d97706, #b45309); }
+  .cat-btn:nth-child(3) { background: linear-gradient(135deg, #059669, #047857); }
+  .cat-btn:nth-child(4) { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .cat-btn:active { transform: scale(0.96); }
+  .hidden { display: none; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 10px 14px; border-radius: 10px; margin-bottom: 18px; border: 1px solid #e2e8f0; }
+  .badge { font-weight: bold; color: #334155; font-size: 14px; }
+  .timer { background: #fee2e2; color: #dc2626; font-weight: bold; padding: 5px 12px; border-radius: 20px; font-size: 14px; }
+  .question-text { font-size: 18px; font-weight: 600; color: #0f172a; text-align: left; margin-bottom: 18px; line-height: 1.4; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: #f8fafc; border: 2px solid #cbd5e1; color: #1e293b; padding: 13px 15px; border-radius: 10px; font-size: 15px; text-align: left; cursor: pointer; font-weight: 500; }
+  .option-btn.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: bold; }
+  .option-btn.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+  .action-btn { margin-top: 20px; width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .home-btn { background: #475569; margin-top: 10px; }
+  .whatsapp-btn { background: #25D366; margin-top: 12px; }
+  .score-box { font-size: 22px; font-weight: bold; color: #16a34a; margin: 15px 0; }
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
-<header>
-    <h1>📚 GK Quiz Hub</h1>
-    <p>राजस्थान सामान्य ज्ञान क्विज</p>
-</header>
-
-<div id="quiz">
-
-    <div class="progress">
-        <div class="progress-bar" id="progressBar"></div>
+  <div id="home-screen">
+    <h1>🏆 GK Quiz Hub</h1>
+    <p class="subtitle">अपना पसंदीदा विषय चुनें (हर सवाल के लिए 15 सेकंड)</p>
+    <div class="category-grid">
+      <button class="cat-btn" onclick="startQuiz('rajasthan')">🏰 राजस्थान GK</button>
+      <button class="cat-btn" onclick="startQuiz('history')">📜 भारत का इतिहास</button>
+      <button class="cat-btn" onclick="startQuiz('science')">🔬 सामान्य विज्ञान</button>
+      <button class="cat-btn" onclick="startQuiz('current')">🌍 करंट अफेयर्स</button>
     </div>
-
-    <div class="info">
-        <span id="questionNumber"></span>
-        <span id="score">स्कोर: 0</span>
+  </div>
+  <div id="quiz-screen" class="hidden">
+    <div class="top-bar">
+      <span class="badge" id="q-counter">सवाल 1/5</span>
+      <span class="timer">⏱️ <span id="time-left">15</span>s</span>
     </div>
-
-    <div class="question" id="question"></div>
-
-    <div id="options"></div>
-
-    <div id="message"></div>
-
-    <button class="next-btn hidden"
-        id="nextBtn" onclick="nextQuestion()">
-        अगला सवाल →
-    </button>
-
+    <div class="question-text" id="question">सवाल यहाँ दिखेगा</div>
+    <div class="options" id="options-box"></div>
+    <button class="action-btn hidden" id="next-btn" onclick="nextQuestion()">अगला सवाल ➔</button>
+  </div>
+  <div id="result-screen" class="hidden">
+    <h1>🎉 क्विज़ पूरा हुआ!</h1>
+    <p class="subtitle" id="cat-title">विषय का नाम</p>
+    <div class="score-box" id="final-score">आपका स्कोर: 0 / 5</div>
+    <button class="action-btn whatsapp-btn" onclick="shareWhatsApp()">📲 WhatsApp पर स्कोर शेयर करें</button>
+    <button class="action-btn" onclick="restartSame()">🔄 यही क्विज़ दोबारा खेलें</button>
+    <button class="action-btn home-btn" onclick="goHome()">🏠 दूसरे विषय चुनें</button>
+  </div>
 </div>
-
-<div id="result" class="result hidden">
-    <h2>🎉 क्विज पूरा हुआ!</h2>
-    <p>आपका कुल स्कोर</p>
-
-    <div class="score" id="finalScore"></div>
-
-    <p id="resultMessage"></p>
-
-    <button class="restart-btn" onclick="restartQuiz()">
-        दोबारा खेलें 🔄
-    </button>
-</div>
-
-</div>
-
 <script>
-
-const questions = [
-
-{
-q: "राजस्थान की राजधानी कौन-सी है?",
-options: ["जोधपुर", "जयपुर", "उदयपुर", "बीकानेर"],
-answer: 1
-},
-
-{
-q: "राजस्थान का सबसे बड़ा जिला (क्षेत्रफल के आधार पर) कौन-सा है?",
-options: ["जैसलमेर", "बाड़मेर", "बीकानेर", "जोधपुर"],
-answer: 0
-},
-
-{
-q: "राजस्थान का राज्य वृक्ष कौन-सा है?",
-options: ["नीम", "पीपल", "खेजड़ी", "बरगद"],
-answer: 2
-},
-
-{
-q: "राजस्थान का राज्य पक्षी कौन-सा है?",
-options: ["मोर", "गोडावण", "तोता", "कबूतर"],
-answer: 1
-},
-
-{
-q: "हवा महल कहाँ स्थित है?",
-options: ["अजमेर", "जयपुर", "कोटा", "उदयपुर"],
-answer: 1
-},
-
-{
-q: "राजस्थान की सबसे बड़ी खारे पानी की झील कौन-सी है?",
-options: ["पिछोला", "फतेहसागर", "सांभर", "जयसमंद"],
-answer: 2
-},
-
-{
-q: "कुम्भलगढ़ दुर्ग का निर्माण किसने करवाया था?",
-options: ["महाराणा प्रताप", "राणा कुम्भा", "राणा सांगा", "महाराणा उदयसिंह"],
-answer: 1
-},
-
-{
-q: "राजस्थान का राज्य पुष्प कौन-सा है?",
-options: ["कमल", "गुलाब", "रोहिड़ा", "चमेली"],
-answer: 2
-},
-
-{
-q: "चंबल नदी राजस्थान के किस क्षेत्र से होकर बहती है?",
-options: ["पूर्वी राजस्थान", "पश्चिमी राजस्थान", "उत्तरी राजस्थान", "मरुस्थलीय क्षेत्र"],
-answer: 0
-},
-
-{
-q: "राजस्थान दिवस कब मनाया जाता है?",
-options: ["15 अगस्त", "26 जनवरी", "30 मार्च", "1 नवंबर"],
-answer: 2
+const quizData = {
+  rajasthan: {
+    title: "राजस्थान GK",
+    questions: [
+      { q: "राजस्थान का राज्य पक्षी कौन-सा है?", options: ["मोर", "गोडावण", "कबूतर", "सारस"], ans: 1 },
+      { q: "हवा महल का निर्माण किसने करवाया था?", options: ["सवाई जयसिंह", "सवाई प्रताप सिंह", "महाराणा प्रताप", "मानसिंह"], ans: 1 },
+      { q: "राजस्थान की सबसे ऊँची पर्वत चोटी कौन-सी है?", options: ["गुरु शिखर", "सेर", "जरगा", "अचलगढ़"], ans: 0 },
+      { q: "क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा जिला कौन-सा है?", options: ["बीकानेर", "बाड़मेर", "जैसलमेर", "जोधपुर"], ans: 2 },
+      { q: "पिछोला झील राजस्थान के किस शहर में स्थित है?", options: ["जयपुर", "उदयपुर", "अजमेर", "कोटा"], ans: 1 }
+    ]
+  },
+  history: {
+    title: "भारत का इतिहास",
+    questions: [
+      { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1921", "1922", "1930", "1911"], ans: 0 },
+      { q: "पानीपत का प्रथम युद्ध कब लड़ा गया था?", options: ["1556", "1761", "1526", "1576"], ans: 2 },
+      { q: "'स्वराज मेरा जन्मसिद्ध अधिकार है' यह नारा किसने दिया था?", options: ["महात्मा गांधी", "सुभाष चंद्र बोस", "बाल गंगाधर तिलक", "भगत सिंह"], ans: 2 },
+      { q: "मौर्य साम्राज्य की स्थापना किसने की थी?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "समुद्रगुप्त"], ans: 1 },
+      { q: "भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ था?", options: ["1930", "1942", "1947", "1920"], ans: 1 }
+    ]
+  },
+  science: {
+    title: "सामान्य विज्ञान",
+    questions: [
+      { q: "मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", options: ["थायरॉयड", "यकृत (Liver)", "पीयूष ग्रंथि", "अग्न्याशय"], ans: 1 },
+      { q: "विटामिन C की कमी से कौन-सा रोग होता है?", options: ["रतौंधी", "बेरी-बेरी", "स्कर्वी", "रिकेट्स"], ans: 2 },
+      { q: "विद्युत धारा (Electric Current) का SI मात्रक क्या है?", options: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2 },
+      { q: "पौधों में भोजन बनाने की प्रक्रिया क्या कहलाती है?", options: ["श्वसन", "प्रकाश संश्लेषण", "वाष्पोत्सर्जन", "परागण"], ans: 1 },
+      { q: "जल का रासायनिक सूत्र क्या है?", options: ["CO2", "H2O", "O2", "NaCl"], ans: 1 }
+    ]
+  },
+  current: {
+    title: "करंट अफेयर्स",
+    questions: [
+      { q: "भारत के चंद्रयान-3 मिशन के लैंडर का नाम क्या रखा गया था?", options: ["प्रज्ञान", "विक्रम", "आदित्य", "गगन"], ans: 1 },
+      { q: "भारत में राष्ट्रीय अंतरिक्ष दिवस (National Space Day) कब मनाया जाता है?", options: ["15 अगस्त", "23 अगस्त", "5 सितंबर", "28 फरवरी"], ans: 1 },
+      { q: "वर्तमान में भारत के मुख्य चुनाव आयुक्त (CEC) कौन हैं?", options: ["राजीव कुमार", "ज्ञानेश कुमार", "सुशील चंद्रा", "ओम बिरला"], ans: 1 },
+      { q: "2024 ओलंपिक खेलों का आयोजन किस शहर में हुआ था?", options: ["टोक्यो", "पेरिस", "लंदन", "लॉस एंजिल्स"], ans: 1 },
+      { q: "भारत की पहली सेमी-हाई स्पीड क्षेत्रीय रेल सेवा का नाम क्या है?", options: ["वंदे भारत", "नमो भारत", "तेजस", "गतिमान"], ans: 1 }
+    ]
+  }
+};
+let currentCat = "", currentIndex = 0, score = 0, timer, timeLeft = 15;
+function startQuiz(cat) {
+  currentCat = cat; currentIndex = 0; score = 0;
+  document.getElementById("home-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  loadQuestion();
 }
-
-];
-
-let currentQuestion = 0;
-let totalScore = 0;
-let answered = false;
-
 function loadQuestion() {
-
-    answered = false;
-
-    const q = questions[currentQuestion];
-
-    document.getElementById("questionNumber").innerText =
-        `सवाल ${currentQuestion + 1} / ${questions.length}`;
-
-    document.getElementById("score").innerText =
-        `स्कोर: ${totalScore}`;
-
-    document.getElementById("progressBar").style.width =
-        `${(currentQuestion / questions.length) * 100}%`;
-
-    document.getElementById("question").innerText =
-        q.q;
-
-    document.getElementById("message").innerText = "";
-
-    document.getElementById("nextBtn").classList.add("hidden");
-
-    const optionsDiv = document.getElementById("options");
-
-    optionsDiv.innerHTML = "";
-
-    q.options.forEach((option, index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "option";
-
-        button.innerText =
-            `${String.fromCharCode(65 + index)}. ${option}`;
-
-        button.onclick = () => checkAnswer(index, button);
-
-        optionsDiv.appendChild(button);
-
-    });
-
+  clearInterval(timer); timeLeft = 15;
+  document.getElementById("time-left").innerText = timeLeft;
+  document.getElementById("next-btn").classList.add("hidden");
+  const qList = quizData[currentCat].questions, currentQ = qList[currentIndex];
+  document.getElementById("q-counter").innerText = `सवाल ${currentIndex + 1}/${qList.length}`;
+  document.getElementById("question").innerText = currentQ.q;
+  const optionsBox = document.getElementById("options-box");
+  optionsBox.innerHTML = "";
+  currentQ.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn"; btn.innerText = opt;
+    btn.onclick = () => checkAnswer(idx, btn);
+    optionsBox.appendChild(btn);
+  });
+  timer = setInterval(() => {
+    timeLeft--; document.getElementById("time-left").innerText = timeLeft;
+    if (timeLeft <= 0) { clearInterval(timer); autoReveal(); }
+  }, 1000);
 }
-
-function checkAnswer(selected, button) {
-
-    if (answered) return;
-
-    answered = true;
-
-    const correct = questions[currentQuestion].answer;
-
-    const allOptions =
-        document.querySelectorAll(".option");
-
-    allOptions.forEach((btn, index) => {
-
-        btn.disabled = true;
-
-        if (index === correct) {
-            btn.classList.add("correct");
-        }
-
-    });
-
-    if (selected === correct) {
-
-        totalScore++;
-
-        document.getElementById("message").innerText =
-            "✅ बिल्कुल सही जवाब!";
-
-        document.getElementById("message").style.color =
-            "#16a34a";
-
-    } else {
-
-        button.classList.add("wrong");
-
-        document.getElementById("message").innerText =
-            "❌ गलत जवाब! सही जवाब हरे रंग में है।";
-
-        document.getElementById("message").style.color =
-            "#dc2626";
-
-    }
-
-    document.getElementById("score").innerText =
-        `स्कोर: ${totalScore}`;
-
-    document.getElementById("nextBtn").classList.remove("hidden");
-
+function checkAnswer(selectedIdx, clickedBtn) {
+  clearInterval(timer);
+  const currentQ = quizData[currentCat].questions[currentIndex], allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach(b => b.disabled = true);
+  if (selectedIdx === currentQ.ans) { clickedBtn.classList.add("correct"); score++; }
+  else { clickedBtn.classList.add("wrong"); allBtns[currentQ.ans].classList.add("correct"); }
+  document.getElementById("next-btn").classList.remove("hidden");
 }
-
+function autoReveal() {
+  const currentQ = quizData[currentCat].questions[currentIndex], allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach(b => b.disabled = true);
+  allBtns[currentQ.ans].classList.add("correct");
+  document.getElementById("next-btn").classList.remove("hidden");
+}
 function nextQuestion() {
-
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-
-        loadQuestion();
-
-    } else {
-
-        showResult();
-
-    }
-
+  currentIndex++;
+  if (currentIndex < quizData[currentCat].questions.length) loadQuestion();
+  else showResult();
 }
-
 function showResult() {
-
-    document.getElementById("quiz").classList.add("hidden");
-
-    document.getElementById("result").classList.remove("hidden");
-
-    document.getElementById("progressBar").style.width = "100%";
-
-    document.getElementById("finalScore").innerText =
-        `${totalScore} / ${questions.length}`;
-
-    let message = "";
-
-    if (totalScore >= 8) {
-        message = "बहुत शानदार! आपकी राजस्थान GK अच्छी है।";
-    } else if (totalScore >= 5) {
-        message = "अच्छा प्रयास! थोड़ी और प्रैक्टिस करें।";
-    } else {
-        message = "कोई बात नहीं! दोबारा अभ्यास करें।";
-    }
-
-    document.getElementById("resultMessage").innerText =
-        message;
-
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  const total = quizData[currentCat].questions.length;
+  document.getElementById("cat-title").innerText = `विषय: ${quizData[currentCat].title}`;
+  document.getElementById("final-score").innerText = `आपका स्कोर: ${score} / ${total}`;
 }
-
-function restartQuiz() {
-
-    currentQuestion = 0;
-    totalScore = 0;
-
-    document.getElementById("quiz").classList.remove("hidden");
-
-    document.getElementById("result").classList.add("hidden");
-
-    loadQuestion();
-
-}
-
-loadQuestion();
-
-</script>
-
-</body>
-</html>
+function shareWhatsApp() {
+  const total = quizData[currentCat].questions.length;
+  const text = `मैंने GK Quiz Hub पर "${quizData[currentCat].title}" क्विज़ में ${total} में से ${score} अंक पाए! आप भी खेलें: ${window.location.href}`;
